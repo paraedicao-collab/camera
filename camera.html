@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Câmera Web</title>
+    <style>
+        /* Estilos para parecer um aplicativo */
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #000; /* Fundo preto estilo cinema */
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        h2 { margin-bottom: 10px; }
+
+        /* Área do vídeo */
+        video {
+            width: 90%;
+            max-width: 600px;
+            height: auto;
+            border: 2px solid #fff;
+            border-radius: 10px;
+            background-color: #222;
+        }
+
+        /* Botão estilizado */
+        button {
+            margin-top: 20px;
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: transform 0.1s;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Câmera do Celular</h2>
+    
+    <video id="videoElement" autoplay playsinline></video>
+
+    <button id="btnCamera">Abrir Câmera</button>
+
+    <script>
+        const video = document.getElementById('videoElement');
+        const btn = document.getElementById('btnCamera');
+
+        async function startCamera() {
+            try {
+                // Solicita acesso à câmera
+                // facingMode: "environment" tenta usar a câmera traseira do celular
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { facingMode: "environment" } 
+                });
+                
+                // Joga o stream da câmera para o elemento de vídeo
+                video.srcObject = stream;
+                
+                // Esconde o botão após iniciar
+                btn.style.display = 'none'; 
+            } catch (error) {
+                console.error("Erro ao acessar a câmera:", error);
+                alert("Não foi possível acessar a câmera. Verifique as permissões.");
+            }
+        }
+
+        // Adiciona o evento de clique ao botão
+        btn.addEventListener('click', startCamera);
+    </script>
+
+</body>
+</html>
